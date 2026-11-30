@@ -1,0 +1,56 @@
+[
+    {
+        "id": 1,
+        "ten": "Áo dài thêu họa tiết VTC",
+        "gia": 1200000,
+        "hinh": "img\/aodai1.jpg"
+    },
+    {
+        "id": 2,
+        "ten": "Áo dài truyền thống",
+        "gia": 400000,
+        "hinh": "img\/aodai1.jpg"
+    },
+    {
+        "id": 3,
+        "ten": "Áo dài",
+        "gia": 350000,
+        "hinh": "img\/aodai1.jpg"
+    },
+    {
+        "id": 4,
+        "ten": "Áo dài hiện đại",
+        "gia": 640000,
+        "hinh": "img\/aodai1.jpg"
+    },
+    {
+        "id": 5,
+        "ten": "Áo dài hoa",
+        "gia": 640000,
+        "hinh": "img\/aodai1.jpg"
+    },
+    {
+        "id": 6,
+        "ten": "Áo dài thanh lịch",
+        "gia": 640000,
+        "hinh": "img\/aodai1.jpg"
+    },
+    {
+        "id": 7,
+        "ten": "Áo dài cách tân",
+        "gia": 640000,
+        "hinh": "img\/aodai1.jpg"
+    },
+    {
+        "id": 8,
+        "ten": "Áo dài trắng",
+        "gia": 640000,
+        "hinh": "img\/aodai1.jpg"
+    },
+    {
+        "id": 9,
+        "ten": "ÁO dài việt hhhh",
+        "gia": "1002020",
+        "hinh": "img\/aodai1.jpg"
+    }
+]
