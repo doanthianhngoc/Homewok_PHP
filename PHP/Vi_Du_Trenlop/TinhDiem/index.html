@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng điểm của em</title>
+</head>
+<body>
+
+    <h1>BẢNG ĐIỂM CỦA EM</h1>
+
+    <form id="formDiem">
+
+        <label>Semester 1:</label>
+        <input type="number" name="semester1"
+               min="0" max="10" step="0.1" required>
+
+        <br><br>
+
+        <label>Semester 2:</label>
+        <input type="number" name="semester2"
+               min="0" max="10" step="0.1" required>
+
+        <br><br>
+
+        <label>Year:</label>
+
+        <select name="year">
+            <option value="1">Year 1</option>
+            <option value="2" selected>Year 2</option>
+            <option value="3">Year 3</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">OK</button>
+        <button type="reset" id="btnCancel">Cancel</button>
+
+    </form>
+
+    <!-- Nơi hiển thị kết quả -->
+    <div id="ketQua"></div>
+
+    <script>
+        const form = document.getElementById("formDiem");
+        const ketQua = document.getElementById("ketQua");
+
+        // Khi nhấn OK
+        form.addEventListener("submit", function(event) {
+
+            // Ngăn chuyển trang
+            event.preventDefault();
+
+            // Lấy dữ liệu từ form
+            const formData = new FormData(form);
+
+            // Gửi dữ liệu sang PHP
+            fetch("xuly.php", {
+                method: "POST",
+                body: formData
+            })
+            .then(response => response.text())
+            .then(data => {
+                // Hiển thị kết quả ngay trên trang hiện tại
+                ketQua.innerHTML = data;
+            })
+            .catch(error => {
+                ketQua.innerHTML = "Có lỗi khi gửi dữ liệu!";
+                console.log(error);
+            });
+
+        });
+
+        // Khi nhấn Cancel
+        document.getElementById("btnCancel").addEventListener("click", function() {
+            ketQua.innerHTML = "";
+        });
+    </script>
+
+</body>
+</html>
