@@ -1,108 +1,69 @@
 
 <?php
+session_start();
 
-// =====================================
-// 1. ABSTRACT CLASS - LỚP TRỪU TƯỢNG
-// =====================================
-
-abstract class Payment {
-
-    protected $amount;
-
-    public function __construct($amount) {
-        $this->amount = $amount;
-    }
-
-    // Phương thức trừu tượng
-    abstract public function processPayment();
-
-    // Phương thức thông thường
-    public function showAmount() {
-        echo "Tổng tiền: " . number_format($this->amount) . " VNĐ<br>";
-    }
+if (!isset($_SESSION["balance"])) {
+    $_SESSION["balance"] = 0;
 }
-
-
-// =====================================
-// 2. CLASS COD - THANH TOÁN KHI NHẬN HÀNG
-// =====================================
-
-class COD extends Payment {
-
-    public function processPayment() {
-        echo "Phương thức: Thanh toán khi nhận hàng<br>";
-        echo "Bạn sẽ thanh toán khi nhận được áo dài.<br>";
-        echo "Trạng thái: Chờ thanh toán<br>";
-    }
-}
-
-
-// =====================================
-// 3. CLASS BANK - CHUYỂN KHOẢN
-// =====================================
-
-class BankTransfer extends Payment {
-
-    public function processPayment() {
-        echo "Phương thức: Chuyển khoản ngân hàng<br>";
-        echo "Vui lòng chuyển khoản đến STK: 123456789<br>";
-        echo "Trạng thái: Chờ xác nhận chuyển khoản<br>";
-    }
-}
-
-
-// =====================================
-// 4. CLASS EWALLET - VÍ ĐIỆN TỬ
-// =====================================
-
-class EWallet extends Payment {
-
-    public function processPayment() {
-        echo "Phương thức: Ví điện tử<br>";
-        echo "Đang tạo yêu cầu thanh toán ví điện tử...<br>";
-        echo "Trạng thái: Đang chờ thanh toán<br>";
-    }
-}
-
-
-// =====================================
-// 5. HÀM XỬ LÝ THANH TOÁN - ĐA HÌNH
-// =====================================
-
-function checkout(Payment $payment) {
-
-    echo "<h3>THÔNG TIN ĐƠN HÀNG</h3>";
-
-    $payment->showAmount();
-
-    $payment->processPayment();
-
-    echo "<hr>";
-}
-
-
-// =====================================
-// 6. TẠO CÁC ĐỐI TƯỢNG
-// =====================================
-
-$cod = new COD(1200000);
-
-$bank = new BankTransfer(1500000);
-
-$wallet = new EWallet(2000000);
-
-
-// =====================================
-// 7. GỌI HÀM CHECKOUT
-// =====================================
-
-echo "<h2>ĐƠN HÀNG 1</h2>";
-checkout($cod);
-
-echo "<h2>ĐƠN HÀNG 2</h2>";
-checkout($bank);
-
-echo "<h2>ĐƠN HÀNG 3</h2>";
-checkout($wallet);
-
 ?>
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Website bán áo dài</title>
+</head>
+<body>
+
+<h1>WEBSITE BÁN ÁO DÀI</h1>
+
+<h3>Số dư tài khoản:
+    <?= number_format($_SESSION["balance"]) ?> VNĐ
+</h3>
+
+<hr>
+
+<h2>1. Thanh toán đơn hàng</h2>
+
+<form action="xuly.php" method="POST">
+
+    <input type="hidden" name="action" value="payment">
+
+    <label>Số tiền thanh toán:</label>
+    <input type="number" name="amount" min="1" required>
+
+    <br><br>
+
+    <label>Phương thức thanh toán:</label>
+
+    <select name="method" required>
+        <option value="cod">Thanh toán khi nhận hàng</option>
+        <option value="bank">Chuyển khoản</option>
+        <option value="wallet">Ví điện tử</option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">Thanh toán</button>
+
+</form>
+
+<hr>
+
+<h2>2. Nạp tiền vào tài khoản</h2>
+
+<form action="xuly.php" method="POST">
+
+    <input type="hidden" name="action" value="deposit">
+
+    <label>Số tiền muốn nạp:</label>
+    <input type="number" name="amount" min="1" required>
+
+    <br><br>
+
+    <button type="submit">Nạp tiền</button>
+
+</form>
+
+</body>
+</html>
