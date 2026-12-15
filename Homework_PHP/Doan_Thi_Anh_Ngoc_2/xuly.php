@@ -48,15 +48,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         $notification = new SMSNotification();
 
-    } else {
-
-        $_SESSION['error'] = "Hình thức thông báo hông hợp lệ!";
-        header("Location: index.php");
-        exit;
-
-
-    }
-
+    } 
 
     $result = $notification->send($msg);
 
